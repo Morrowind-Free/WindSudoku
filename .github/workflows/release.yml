@@ -1,0 +1,44 @@
+# 打 tag（如 v1.0.0）时构建单文件产物并创建 Release。
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 校验 tag 与 package.json 版本一致
+        run: |
+          PKG="$(node -p "require('./package.json').version")"
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$PKG" != "$TAG" ]; then
+            echo "tag $GITHUB_REF_NAME 与 package.json 的 $PKG 不一致"
+            exit 1
+          fi
+
+      - name: 构建并测试
+        run: |
+          npm run build
+          npm run test:engine
+          npm run test:unit
+
+      - name: 创建 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Wind*.html
+          generate_release_notes: true
+          body: |
+            单文件版本：下载下方的 HTML，双击即可离线游玩（无需服务器、不联网）。
+
+            完整改动见 [CHANGELOG](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md)。

@@ -1,0 +1,29 @@
+{
+  "name": "wind-sudoku",
+  "version": "1.0.0",
+  "private": true,
+  "description": "单文件网页数独：难度可控出题、自动候选与分层提示、深浅双主题、本地存档，零依赖零联网。",
+  "keywords": [
+    "sudoku",
+    "game",
+    "single-file",
+    "offline",
+    "vanilla-js"
+  ],
+  "license": "MIT",
+  "author": "Morrowind",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "test": "node scripts/build.mjs && node tests/validate.mjs && node --test tests/smoke.test.mjs",
+    "test:engine": "node tests/validate.mjs",
+    "test:unit": "node --test tests/smoke.test.mjs",
+    "stress": "node tests/stress.mjs",
+    "bench": "node tests/bench.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

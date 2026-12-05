@@ -1,0 +1,10 @@
+# 统一换行，保证 dist/ 构建产物在 Windows / macOS / Linux 与 CI 上逐字节一致
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.jar binary
+*.woff2 binary

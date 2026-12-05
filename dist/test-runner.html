@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- 由 scripts/build.mjs 生成，请勿手改 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind数独 - 测试启动器</title>
+<script>
+  // ?test=1 会在页面内跑完整自测并显示报告
+  const GAME = "Wind数独v1.0.html";
+  const TEST_URL = encodeURI(GAME) + '?test=1';
+  window.location.replace(TEST_URL);
+</script>
+</head>
+<body>
+  <p>正在跳转到测试模式…</p>
+  <p>如果没有自动跳转，请手动打开 <a id="manual" href="#">测试页面</a>。</p>
+  <script>
+    const a = document.getElementById('manual');
+    a.href = TEST_URL;
+    a.textContent = GAME + '?test=1';
+  </script>
+</body>
+</html>

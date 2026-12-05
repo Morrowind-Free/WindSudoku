@@ -1,0 +1,22 @@
+# 依赖
+node_modules/
+__pycache__/
+*.py[cod]
+
+# 构建与运行产物（dist/ 是仓库的一部分，见 README）
+tmp/
+*.tmp
+*.log
+npm-debug.log*
+
+# 编辑器与系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地测试截图（docs/images 下的截图需要提交）
+/screenshots/
+/e2e-output/

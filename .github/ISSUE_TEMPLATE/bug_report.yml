@@ -1,0 +1,72 @@
+name: Bug 报告
+description: 打不开、操作异常、布局错位、存档丢失等问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先搜索已有 issue，并确认不是浏览器扩展或缓存导致的偶发问题。
+        玩法层面的疑问（难度是否合理、提示收费是否公平）请先阅读 [玩法说明](../blob/main/docs/GAMEPLAY.md)。
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 页面右上角徽章，或产物文件名里的版本号
+      placeholder: v1.0
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 浏览器与版本、操作系统、视口尺寸（手机请写机型）
+      placeholder: Edge 131 / Windows 11 / 390×844
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开页面开始，尽可能具体到点了哪个按钮、哪个格子
+      placeholder: |
+        1. 打开 dist/index.html
+        2. 选择「困难」难度
+        3. 按 H 并确认付费提示
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      description: 有报错请贴控制台信息；界面问题建议附截图
+    validations:
+      required: true
+
+  - type: input
+    id: selftest
+    attributes:
+      label: 页面内自测结果
+      description: 打开 dist/test-runner.html 后角落显示的通过数，例如 84/84
+      placeholder: 84/84
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自查
+      options:
+        - label: 我已搜索过现有 issue，没有重复
+        - label: 我用的是最新 Release 或 main 分支构建的产物
+          required: true

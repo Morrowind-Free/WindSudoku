@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: 构建与测试 (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # 仓库没有第三方依赖，无需 npm install
+      - name: 校验 dist/ 与源码一致
+        run: npm run build:check
+
+      - name: 引擎一致性校验
+        run: npm run test:engine
+
+      - name: 冒烟用例
+        run: npm run test:unit
+
+      - name: 出题基准（小样本）
+        run: npm run bench -- 3
+
+  stress:
+    name: 压力回归（小规模）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 出题 + 全提示通关 + 逐技巧审计
+        run: npm run stress -- 12 4
