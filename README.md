@@ -4,6 +4,9 @@
 [![Node](https://img.shields.io/badge/node-%E2%89%A522-brightgreen.svg)](package.json)
 [![单文件](https://img.shields.io/badge/dist-%E5%8D%95%E6%96%87%E4%BB%B6-2f6bed.svg)](dist)
 [![零依赖](https://img.shields.io/badge/dependencies-0-success.svg)](package.json)
+[![在线试玩](https://img.shields.io/badge/play-online-2ea44f.svg)](https://morrowind-free.github.io/WindSudoku/)
+
+**在线试玩：<https://morrowind-free.github.io/WindSudoku/>** —— 点开即玩，手机浏览器同样可用。
 
 一个**单文件**网页数独：双击 HTML 即玩，不需要服务器、不联网、无任何外部依赖（字体、图标、脚本全部内联）。出题器按「解题真正需要的最高技巧等级」控制难度，候选数与可推格自动标注，提示分免费/付费两层，默认浅色、一键切深色，进度存在本地。
 
@@ -24,13 +27,13 @@
 ## 快速开始
 
 ```bash
-git clone <repo-url> && cd WindSudoku
+git clone https://github.com/Morrowind-Free/WindSudoku.git && cd WindSudoku
 npm run build            # 生成 dist/，无第三方依赖，不需要 npm install
 ```
 
 然后直接双击 `dist/Wind数独v1.0.html`（Chrome / Edge / Safari 均可，手机上用浏览器打开）。也可以打开 `dist/test-runner.html` 看页面内自测报告。
 
-仓库启用 GitHub Pages 后（`.github/workflows/pages.yml` 会自动构建并发布 `dist/`），根路径就是在线可玩版；打 tag 时 CI 也会把单文件产物作为 Release 附件上传。
+仓库已启用 GitHub Pages（`.github/workflows/pages.yml` 构建并发布 `dist/`），在线版：<https://morrowind-free.github.io/WindSudoku/>，根路径即游戏本体；打 tag 时 CI 也会把单文件产物作为 Release 附件上传。
 
 ## 目录结构
 
